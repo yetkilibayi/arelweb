@@ -315,3 +315,130 @@
   line-height: 1.4;
   margin-bottom: 0;
 }
+
+/* --------------------------------------------------------------------------
+   TELEFON & MOBİL UYUMLULUK DÜZENLEMELERİ (hakkimizda)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .story-section {
+    padding: 2.5rem 0 2rem;
+  }
+
+  .story-text h2 {
+    font-size: 1.65rem;
+    line-height: 1.25;
+  }
+
+  .story-text p {
+    font-size: 0.95rem;
+  }
+
+  .story-image-box {
+    padding: 1.35rem 1.15rem;
+    overflow: hidden;
+  }
+
+  .story-image-box::before {
+    font-size: 5rem;
+    right: -10px;
+    bottom: -20px;
+  }
+
+  .story-image-box h3 {
+    font-size: 1.35rem;
+  }
+
+  .stat-pill-item {
+    padding: 0.65rem 0.85rem;
+  }
+
+  .stat-pill-item span:first-child {
+    font-size: 0.825rem;
+  }
+
+  .stat-pill-item span:last-child {
+    font-size: 1rem;
+  }
+
+  .values-section {
+    padding: 2.5rem 0;
+  }
+
+  .value-card {
+    padding: 1.35rem 1.15rem;
+  }
+
+  .value-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+  }
+
+  .team-section {
+    padding: 2.25rem 0;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .team-card {
+    padding: 1.15rem 0.75rem;
+  }
+
+  .team-avatar {
+    width: 58px;
+    height: 58px;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .team-card h4 {
+    font-size: 0.95rem;
+  }
+
+  .team-role {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-pill-item {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .vision-mission-cards {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .vm-card {
+    padding: 1.15rem 1rem;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .story-text h2 {
+    font-size: 1.45rem;
+  }
+
+  .story-image-box h3 {
+    font-size: 1.2rem;
+  }
+}

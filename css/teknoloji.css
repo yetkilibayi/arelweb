@@ -10,6 +10,8 @@
   padding: 3.5rem 0 2.5rem;
   background: #090e1a;
   border-bottom: 1px solid var(--border-color);
+  min-width: 0;
+  width: 100%;
 }
 
 .tech-hero-grid {
@@ -17,6 +19,13 @@
   grid-template-columns: 1fr;
   gap: 2.5rem;
   align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.tech-hero-grid > div {
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (min-width: 992px) {
@@ -39,6 +48,7 @@
   line-height: 1.25;
   margin-bottom: 1rem;
   letter-spacing: -0.02em;
+  word-break: break-word;
 }
 
 .tech-hero p {
@@ -66,6 +76,25 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.tech-hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tech-hero-summary-card .aside-list li {
+  display: block;
+  line-height: 1.6;
+  margin-bottom: 0.65rem;
+}
+
+.tech-hero-summary-card .aside-list li strong {
+  display: inline;
+  margin-right: 0.35rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -74,6 +103,33 @@
 .modules-section {
   padding: 3.5rem 0;
   background: #0d1527;
+  min-width: 0;
+  width: 100%;
+}
+
+.modules-section .page-layout-with-aside {
+  padding: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.main-content-column {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.modules-section-head {
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.modules-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  word-break: break-word;
 }
 
 .module-card {
@@ -85,6 +141,9 @@
   box-shadow: var(--shadow-sm);
   transition: var(--transition);
   position: relative;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .module-card:hover {
@@ -113,17 +172,24 @@
   flex-shrink: 0;
 }
 
+.module-title-box {
+  min-width: 0;
+  flex: 1;
+}
+
 .module-title-box h3 {
   font-size: 1.35rem;
   font-weight: 800;
   color: #ffffff;
   margin-bottom: 0.2rem;
+  word-break: break-word;
 }
 
 .module-subtitle {
   font-size: 0.85rem;
   color: #38bdf8;
   font-weight: 600;
+  word-break: break-word;
 }
 
 .module-desc {
@@ -151,6 +217,7 @@
   gap: 0.5rem;
   font-size: 0.875rem;
   color: #cbd5e1;
+  min-width: 0;
 }
 
 .module-bullet-item svg {
@@ -159,6 +226,11 @@
   height: 18px;
   flex-shrink: 0;
   margin-top: 2px;
+}
+
+.module-bullet-item span {
+  word-break: break-word;
+  line-height: 1.5;
 }
 
 /* --------------------------------------------------------------------------
@@ -172,6 +244,9 @@
   margin: 2.5rem 0;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
   border: 1px solid var(--border-color);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .sim-header {
@@ -195,6 +270,7 @@
   gap: 0.5rem;
   flex-wrap: wrap;
   margin-bottom: 1.5rem;
+  width: 100%;
 }
 
 .sim-step-btn {
@@ -206,6 +282,7 @@
   font-size: 0.85rem;
   cursor: pointer;
   transition: var(--transition);
+  text-align: center;
 }
 
 .sim-step-btn:hover {
@@ -225,6 +302,13 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.sim-display-area > div {
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (min-width: 768px) {
@@ -238,12 +322,14 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   padding: 1.25rem;
+  min-width: 0;
 }
 
 .sim-info-box h4 {
   color: #38bdf8;
   font-size: 1.1rem;
   margin-bottom: 0.5rem;
+  word-break: break-word;
 }
 
 .sim-info-box p {
@@ -253,26 +339,107 @@
   margin-bottom: 1rem;
 }
 
-.sim-code-preview {
+.sim-details-box {
   background: #050811;
   border-radius: var(--radius-sm);
-  padding: 1rem;
-  font-family: monospace;
-  font-size: 0.8rem;
-  color: #34d399;
-  overflow-x: auto;
+  padding: 1.25rem;
   border: 1px solid var(--border-color);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sim-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sim-details-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.sim-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sim-details-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+  padding-bottom: 0.45rem;
+}
+
+.sim-details-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sim-details-list li span:first-child {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.sim-details-list li strong {
+  color: #ffffff;
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+.sim-details-list li.sim-details-note {
+  display: block;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.sim-details-list li.sim-details-note span {
+  color: #38bdf8;
+  font-weight: 700;
+  margin-right: 0.35rem;
 }
 
 /* --------------------------------------------------------------------------
    TEKNİK KARŞILAŞTIRMA & ÖZELLİK LİSTESİ 
    -------------------------------------------------------------------------- */
+.table-scroll-hint {
+  display: none;
+}
+
 .specs-table-container {
   background: #111827;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin-top: 2rem;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .specs-table {
@@ -302,3 +469,295 @@
   border-bottom: none;
 }
 
+/* Aside List Text Flow */
+.sidebar-aside .aside-list li {
+  display: block;
+  line-height: 1.6;
+  margin-bottom: 0.65rem;
+}
+
+.sidebar-aside .aside-list li strong {
+  display: inline;
+  margin-right: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   TELEFON & MOBİL UYUMLULUK DÜZENLEMELERİ (teknoloji)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .tech-hero {
+    padding: 2.25rem 0 1.75rem;
+  }
+
+  .tech-hero h2 {
+    font-size: 1.7rem;
+    line-height: 1.25;
+  }
+
+  .tech-hero p {
+    font-size: 0.925rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .tech-tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.55rem;
+  }
+
+  .tech-hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.65rem;
+  }
+
+  .tech-hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .modules-section {
+    padding: 2rem 0;
+  }
+
+  .modules-section-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .modules-title {
+    font-size: 1.45rem;
+    line-height: 1.3;
+  }
+
+  .modules-section-head p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .module-card {
+    padding: 1.35rem 1rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .module-header {
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .module-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.25rem;
+  }
+
+  .module-title-box h3 {
+    font-size: 1.12rem;
+    line-height: 1.3;
+  }
+
+  .module-subtitle {
+    font-size: 0.78rem;
+  }
+
+  .module-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .module-bullets {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .module-bullet-item {
+    font-size: 0.825rem;
+  }
+
+  .simulator-container {
+    padding: 1.25rem 1rem;
+    margin: 1.75rem 0;
+  }
+
+  .sim-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .sim-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .sim-steps-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    width: 100%;
+    margin-bottom: 1.25rem;
+  }
+
+  .sim-step-btn {
+    padding: 0.55rem 0.5rem;
+    font-size: 0.78rem;
+    text-align: center;
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.25;
+    box-sizing: border-box;
+  }
+
+  .sim-info-box {
+    padding: 1rem;
+  }
+
+  .sim-info-box h4 {
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+
+  .sim-info-box p {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    margin-bottom: 0.75rem;
+  }
+
+  .sim-details-box {
+    padding: 1rem 0.85rem;
+  }
+
+  .sim-details-list li {
+    font-size: 0.8rem;
+    gap: 0.5rem;
+  }
+
+  .sim-details-list li strong {
+    font-size: 0.8rem;
+  }
+
+  .sim-details-list li.sim-details-note {
+    font-size: 0.78rem;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .table-scroll-hint {
+    display: block;
+    font-size: 0.75rem;
+    color: #38bdf8;
+    text-align: right;
+    margin-top: 1.5rem;
+    margin-bottom: 0.4rem;
+    padding: 0 0.25rem;
+    font-weight: 500;
+  }
+
+  .specs-table-container {
+    margin-top: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .specs-table {
+    min-width: 520px;
+    width: 100%;
+  }
+
+  .specs-table th,
+  .specs-table td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .aside-list li {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 0.6rem;
+  }
+
+  .aside-list li strong {
+    display: inline;
+    margin-right: 0.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-hero {
+    padding: 1.75rem 0 1.5rem;
+  }
+
+  .tech-hero h2 {
+    font-size: 1.45rem;
+    line-height: 1.25;
+  }
+
+  .hero-feature-tags {
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tech-tag {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .modules-title {
+    font-size: 1.3rem;
+  }
+
+  .module-card {
+    padding: 1.15rem 0.85rem;
+  }
+
+  .module-bullets {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .module-bullet-item {
+    font-size: 0.825rem;
+  }
+
+  .simulator-container {
+    padding: 1rem 0.75rem;
+  }
+
+  .sim-steps-nav {
+    gap: 0.4rem;
+  }
+
+  .sim-step-btn {
+    font-size: 0.74rem;
+    padding: 0.45rem 0.35rem;
+    min-height: 42px;
+  }
+
+  .specs-table th,
+  .specs-table td {
+    padding: 0.6rem 0.65rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .sim-steps-nav {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .sim-step-btn {
+    font-size: 0.75rem;
+    min-height: 38px;
+  }
+
+  .tech-hero h2 {
+    font-size: 1.3rem;
+  }
+}

@@ -97,23 +97,69 @@ function initPageTransitions() {
 }
 
 /**
- * Mobil Menü Açma / Kapatma
+ * Mobil Menü Açma / Kapatma ve İyileştirmeler
  */
 function initMobileNav() {
   const toggleBtn = document.querySelector(".mobile-toggle");
   const navMenu = document.querySelector(".main-nav");
 
   if (toggleBtn && navMenu) {
-    toggleBtn.addEventListener("click", () => {
-      const isOpen = navMenu.classList.toggle("is-open");
-      toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    // Mobilde eylem butonunu menü içine ekle
+    if (!navMenu.querySelector(".mobile-nav-cta")) {
+      const headerActionBtn = document.querySelector(".header-actions .btn");
+      const ctaBox = document.createElement("div");
+      ctaBox.className = "mobile-nav-cta";
+      if (headerActionBtn) {
+        ctaBox.innerHTML = `<a href="${headerActionBtn.getAttribute("href")}" class="btn btn-primary btn-sm">${headerActionBtn.textContent.trim()}</a>`;
+      } else {
+        ctaBox.innerHTML = '<a href="iletisim.html" class="btn btn-primary btn-sm">Canlı Demo Talebi</a>';
+      }
+      navMenu.appendChild(ctaBox);
+    }
+
+    const pathEl = toggleBtn.querySelector("path");
+
+    function setMenuState(open) {
+      if (open) {
+        navMenu.classList.add("is-open");
+        toggleBtn.setAttribute("aria-expanded", "true");
+        if (pathEl) {
+          pathEl.setAttribute("d", "M6 18L18 6M6 6l12 12");
+        }
+      } else {
+        navMenu.classList.remove("is-open");
+        toggleBtn.setAttribute("aria-expanded", "false");
+        if (pathEl) {
+          pathEl.setAttribute("d", "M4 6h16M4 12h16M4 18h16");
+        }
+      }
+    }
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = navMenu.classList.contains("is-open");
+      setMenuState(!isOpen);
+    });
+
+    // Menü içindeki linklere tıklandığında menüyü kapat
+    const navLinks = navMenu.querySelectorAll("a");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        setMenuState(false);
+      });
     });
 
     // Menü dışına tıklandığında menüyü kapat
     document.addEventListener("click", (e) => {
       if (!navMenu.contains(e.target) && !toggleBtn.contains(e.target)) {
-        navMenu.classList.remove("is-open");
-        toggleBtn.setAttribute("aria-expanded", "false");
+        setMenuState(false);
+      }
+    });
+
+    // ESC tuşu ile kapatma
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setMenuState(false);
       }
     });
   }

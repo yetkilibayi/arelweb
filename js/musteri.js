@@ -1,14 +1,47 @@
 /**
  * ============================================================================
  * FRW MÜŞTERİ MEMNUNİYETİ VE REFERANSLAR (musteri.js)
- * Dinamik Yorum Filtreleme ve Canlı Değerlendirme Ekleme
+ * Dinamik Yorum Filtreleme, Canlı Değerlendirme Ekleme & Müşteri Bilgisi Maskeleme
  * ============================================================================
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initMaskExistingNames();
   initTestimonialFilter();
   initFeedbackForm();
 });
+
+/**
+ * Müşteri İsmi Maskeleme Fonksiyonu
+ * İsim baş harfi sonrası yıldız (*), soyisim baş harfi sonrası yıldız (*) olacak şekilde maskeler.
+ * Örn: "Kemal Özdemir" -> "K*** Ö***"
+ * Örn: "Ayşe Gül Yılmaz" -> "A*** G*** Y***"
+ */
+function maskCustomerName(fullName) {
+  if (!fullName || typeof fullName !== "string") return "";
+  return fullName
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => {
+      const firstChar = part.charAt(0).toLocaleUpperCase("tr-TR");
+      return firstChar + "***";
+    })
+    .join(" ");
+}
+
+/**
+ * Sayfadaki mevcut yorum kartlarındaki müşteri isimlerini kontrol eder ve maskeler
+ */
+function initMaskExistingNames() {
+  const authorNames = document.querySelectorAll(".review-card .author-info h5");
+  authorNames.forEach((h5) => {
+    const rawText = h5.textContent.trim();
+    if (!rawText.includes("*")) {
+      h5.textContent = maskCustomerName(rawText);
+    }
+  });
+}
 
 /**
  * Sektöre Göre Yorum Filtreleme Motoru
@@ -67,10 +100,17 @@ function initFeedbackForm() {
     const ratingInput = document.getElementById("fb-rating");
     const commentInput = document.getElementById("fb-comment");
 
-    if (!nameInput.value.trim() || !commentInput.value.trim()) {
+    const rawName = nameInput.value.trim();
+    const commentVal = commentInput.value.trim();
+
+    if (!rawName || !commentVal) {
       alert("Lütfen adınızı ve değerlendirmenizi eksiksiz doldurunuz.");
       return;
     }
+
+    // Müşteri bilgisi KVKK/gizlilik gereği maskelenir (İsim ve soyisim baş harfleri sonrası yıldız)
+    const maskedName = maskCustomerName(rawName);
+    const initialChar = rawName.charAt(0).toLocaleUpperCase("tr-TR");
 
     // Yıldızları oluştur
     const starsCount = parseInt(ratingInput.value, 10) || 5;
@@ -83,13 +123,13 @@ function initFeedbackForm() {
     newCard.innerHTML = `
       <div>
         <div class="review-stars">${starsStr}</div>
-        <p class="review-text">"${escapeHtml(commentInput.value)}"</p>
+        <p class="review-text">"${escapeHtml(commentVal)}"</p>
       </div>
       <div class="review-author">
-        <div class="author-avatar">${nameInput.value.trim().charAt(0).toUpperCase()}</div>
+        <div class="author-avatar">${initialChar}</div>
         <div class="author-info">
-          <h5>${escapeHtml(nameInput.value)}</h5>
-          <p>${escapeHtml(companyInput.value || "Bağımsız Kullanıcı")} • ${sectorInput.options[sectorInput.selectedIndex].text}</p>
+          <h5>${escapeHtml(maskedName)}</h5>
+          <p>${escapeHtml(companyInput.value.trim() || "Bağımsız Kullanıcı")} • ${sectorInput.options[sectorInput.selectedIndex].text}</p>
         </div>
       </div>
     `;
@@ -107,11 +147,11 @@ function initFeedbackForm() {
     }
 
     // DevTools Konsoluna yeni değerlendirme log kaydı
-    console.group("%c⭐ Yeni Müşteri Değerlendirmesi Eklendi", "color: #10b981; font-weight: bold;");
-    console.log("Kullanıcı:", nameInput.value);
+    console.group("%c⭐ Yeni Müşteri Değerlendirmesi Eklendi (Gizlilik Korumalı)", "color: #10b981; font-weight: bold;");
+    console.log("Maskelenmiş Müşteri:", maskedName);
     console.log("Şirket:", companyInput.value);
     console.log("Puan:", starsCount + " / 5");
-    console.log("Yorum:", commentInput.value);
+    console.log("Yorum:", commentVal);
     console.groupEnd();
   });
 }
@@ -127,4 +167,3 @@ function escapeHtml(str) {
     }[m];
   });
 }
-

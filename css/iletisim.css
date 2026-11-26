@@ -50,8 +50,7 @@
 }
 
 .form-group input,
-.form-group select,
-.form-group textarea {
+.form-group select {
   width: 100%;
   padding: 0.75rem 1rem;
   border: 1px solid var(--border-color);
@@ -59,8 +58,28 @@
   font-size: 0.95rem;
   background: #090e1a;
   color: #f8fafc;
-  transition: var(--transition);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   outline: none;
+}
+
+.form-group textarea {
+  width: 100%;
+  height: 110px;
+  min-height: 90px;
+  max-height: 140px;
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  background: #090e1a;
+  color: #f8fafc;
+  outline: none;
+  resize: none !important; /* Hem PC'de hem mobilde alanın kontrolsüz büyümesini engeller */
+  overflow-y: auto;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .form-group input:focus,
@@ -240,4 +259,98 @@
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   margin-top: 0.5rem;
   padding-top: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   TELEFON & MOBİL UYUMLULUK DÜZENLEMELERİ (iletisim)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 2.5rem 0 2rem;
+  }
+
+  .contact-card-box {
+    padding: 1.35rem 1rem;
+  }
+
+  .contact-card-box h2 {
+    font-size: 1.55rem;
+    line-height: 1.25;
+  }
+
+  .contact-card-box p {
+    font-size: 0.88rem;
+  }
+
+  .form-group textarea {
+    height: 95px;
+    min-height: 85px;
+    max-height: 120px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.88rem;
+    resize: none !important;
+  }
+
+  .calculator-section {
+    padding: 2.5rem 0;
+  }
+
+  .calc-container {
+    padding: 1.35rem 1rem;
+    gap: 1.5rem;
+  }
+
+  .calc-results-card {
+    padding: 1.25rem 0.85rem;
+  }
+
+  .calc-result-metric .res-num {
+    font-size: 1.85rem;
+  }
+
+  .calc-result-metric .res-label {
+    font-size: 0.78rem;
+  }
+
+  .faq-section {
+    padding: 2.5rem 0;
+  }
+
+  .faq-question {
+    padding: 0.85rem 1rem;
+    font-size: 0.92rem;
+  }
+
+  .faq-answer {
+    padding: 0 1rem 0.85rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .form-group textarea {
+    height: 90px;
+    min-height: 80px;
+    max-height: 110px;
+    font-size: 0.85rem;
+    resize: none !important;
+  }
+
+  .contact-form button[type="submit"] {
+    width: 100%;
+    text-align: center;
+  }
+
+  .calc-slider-box label {
+    font-size: 0.825rem;
+  }
+
+  .calc-slider-box label span:last-child {
+    font-size: 1rem;
+  }
 }

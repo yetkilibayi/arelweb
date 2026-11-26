@@ -247,9 +247,20 @@
   gap: 1rem;
 }
 
+.feedback-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .feedback-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .feedback-form input,
-.feedback-form select,
-.feedback-form textarea {
+.feedback-form select {
   width: 100%;
   padding: 0.65rem 0.9rem;
   background: #090e1a;
@@ -260,9 +271,156 @@
   outline: none;
 }
 
+.feedback-form textarea {
+  width: 100%;
+  height: 90px;
+  min-height: 80px;
+  max-height: 120px;
+  max-width: 100%;
+  padding: 0.65rem 0.9rem;
+  background: #090e1a;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #f8fafc;
+  outline: none;
+  resize: none !important;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
 .feedback-form input:focus,
 .feedback-form select:focus,
 .feedback-form textarea:focus {
   border-color: var(--brand-blue);
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   TELEFON & MOBİL UYUMLULUK DÜZENLEMELERİ (musteri-memnuniyeti)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .satisfaction-stats-band {
+    padding: 1.5rem 0;
+  }
+
+  .stats-band-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem 0.65rem;
+  }
+
+  .stat-band-box {
+    padding: 0.5rem;
+  }
+
+  .stat-band-box .score {
+    font-size: 1.85rem;
+  }
+
+  .stat-band-box .label {
+    font-size: 0.75rem;
+  }
+
+  .testimonial-filter-nav {
+    gap: 0.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.78rem;
+  }
+
+  .review-card {
+    padding: 1.2rem 1rem;
+  }
+
+  .review-stars {
+    font-size: 0.88rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .review-text {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+
+  .review-author {
+    gap: 0.65rem;
+    padding-top: 0.75rem;
+  }
+
+  .author-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
+  }
+
+  .author-info h5 {
+    font-size: 0.9rem;
+  }
+
+  .author-info p {
+    font-size: 0.75rem;
+  }
+
+  .case-card {
+    padding: 1.25rem 1rem;
+    gap: 1.25rem;
+  }
+
+  .case-content h3 {
+    font-size: 1.15rem;
+  }
+
+  .case-content p {
+    font-size: 0.88rem;
+  }
+
+  .case-stats-panel {
+    padding: 1rem 0.75rem;
+  }
+
+  .case-stat-value {
+    font-size: 1.85rem;
+  }
+
+  .case-stat-desc {
+    font-size: 0.78rem;
+  }
+
+  .feedback-box {
+    padding: 1.25rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-band-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 0.5rem;
+  }
+
+  .stat-band-box .score {
+    font-size: 1.65rem;
+  }
+
+  .stat-band-box .stars {
+    font-size: 0.9rem;
+  }
+
+  .stat-band-box .label {
+    font-size: 0.7rem;
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .feedback-form button {
+    width: 100%;
+    text-align: center;
+  }
 }

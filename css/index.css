@@ -447,11 +447,216 @@
   color: var(--text-muted);
 }
 
-/* Responsive Düzenlemeler */
-@media (max-width: 767px) {
-  .hero-title {
-    font-size: 2.1rem;
+/* Responsive Düzenlemeler & Telefon Ayarları */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 2.5rem 0 2rem;
   }
+
+  .hero-title {
+    font-size: 1.85rem;
+    line-height: 1.25;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .hero-cta-group {
+    margin-bottom: 1.5rem;
+    gap: 0.75rem;
+  }
+
+  .hero-trust-bar {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding-top: 1rem;
+  }
+
+  .trust-item {
+    font-size: 0.78rem;
+  }
+
+  .trust-item svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Canlı İzleme Görsel Kartı Boyutlandırması */
+  .hero-visual-card {
+    border-radius: var(--radius-md);
+  }
+
+  .visual-card-header {
+    padding: 0.65rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .visual-card-header .dots {
+    gap: 4px;
+  }
+
+  .visual-card-header .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .visual-card-header span:nth-child(2) {
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+  }
+
+  .visual-card-header .badge {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .visual-card-body {
+    padding: 0.85rem;
+  }
+
+  .flow-step-item {
+    padding: 0.7rem 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .flow-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+
+  .flow-step-info h5 {
+    font-size: 0.85rem;
+  }
+
+  .flow-step-info p {
+    font-size: 0.7rem;
+  }
+
+  .flow-status {
+    font-size: 0.68rem;
+    padding: 0.15rem 0.45rem;
+  }
+
+  .features-section {
+    padding: 2.75rem 0;
+  }
+
+  .section-head {
+    margin-bottom: 1.75rem;
+  }
+
+  .section-head h2 {
+    font-size: 1.65rem;
+  }
+
+  .section-head p {
+    font-size: 0.9rem;
+  }
+
+  .feature-box {
+    padding: 1.35rem 1.15rem;
+  }
+
+  .feature-box-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-box h3 {
+    font-size: 1.15rem;
+  }
+
+  .feature-box p {
+    font-size: 0.88rem;
+  }
+
+  .tech-showcase-section {
+    padding: 2.5rem 0;
+  }
+
+  .tech-pipeline-card {
+    padding: 1.25rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tech-pipeline-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .tech-pipeline-card p {
+    font-size: 0.88rem;
+  }
+
+  .pipeline-step {
+    padding: 1rem 0.85rem;
+  }
+
+  .metrics-section {
+    padding: 2.5rem 0;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .metric-item {
+    padding: 1rem 0.6rem;
+  }
+
+  .metric-item .metric-value {
+    font-size: 1.95rem;
+  }
+
+  .metric-item .metric-title {
+    font-size: 0.85rem;
+  }
+
+  .metric-item .metric-desc {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.55rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .tech-pipeline-card div[style*="display: flex"] {
+    flex-direction: column;
+    gap: 0.6rem !important;
+  }
+
+  .tech-pipeline-card .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .pipeline-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
   .metrics-grid {
     grid-template-columns: 1fr;
   }

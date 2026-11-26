@@ -55,6 +55,8 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   color-scheme: dark;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
@@ -66,6 +68,9 @@ body {
   display: flex;
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
 }
 
 a {
@@ -91,6 +96,11 @@ button, input, select, textarea {
   font-family: inherit;
   font-size: inherit;
   color: var(--text-main);
+}
+
+textarea {
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* --------------------------------------------------------------------------
@@ -151,6 +161,14 @@ body.page-leaving main {
   grid-template-columns: 1fr;
   gap: 2.5rem;
   padding: 3rem 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.main-content-column {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 @media (min-width: 992px) {
@@ -180,6 +198,8 @@ body.page-leaving main {
   font-size: 0.825rem;
   padding: 0.45rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  overflow-x: hidden;
+  width: 100%;
 }
 
 .header-topbar .container {
@@ -194,12 +214,14 @@ body.page-leaving main {
   display: flex;
   align-items: center;
   gap: 1.25rem;
+  flex-wrap: wrap;
 }
 
 .topbar-info span {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  word-break: break-word;
 }
 
 .topbar-tag {
@@ -320,6 +342,11 @@ body.page-leaving main {
 .mobile-toggle svg {
   width: 24px;
   height: 24px;
+}
+
+/* Mobilde Menü İçi Eylem Butonu - Masaüstünde KESİNLİKLE GİZLİ (2 Buton Hatasını Önler) */
+.mobile-nav-cta {
+  display: none !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -676,11 +703,84 @@ body.page-leaving main {
 }
 
 /* --------------------------------------------------------------------------
-   RESPONSIVE UYUMLULUK KISMI
+   RESPONSIVE UYUMLULUK VE MOBİL TELEFON AYARLARI
    -------------------------------------------------------------------------- */
+
+/* Orta Boy Laptop / Tablet Yatay (992px - 1180px) */
+@media (min-width: 992px) and (max-width: 1180px) {
+  .nav-list {
+    gap: 0.85rem;
+  }
+  .nav-link {
+    font-size: 0.88rem;
+  }
+  .brand-logo {
+    font-size: 1.25rem;
+  }
+}
+
+/* Tablet ve Mobil Görünüm (991px ve altı) */
 @media (max-width: 991px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .header-main {
+    padding: 0.65rem 0;
+    position: relative;
+  }
+
+  .header-inner {
+    position: relative;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .brand-logo {
+    font-size: 1.25rem;
+    gap: 0.55rem;
+  }
+
+  .brand-logo .logo-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-logo .logo-tag {
+    font-size: 0.65rem;
+    padding: 0.1rem 0.35rem;
+    margin-left: 0.25rem;
+  }
+
   .mobile-toggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: #ffffff;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 1002;
+  }
+
+  .mobile-toggle:hover,
+  .mobile-toggle:focus {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--brand-blue);
+    outline: none;
+  }
+
+  .mobile-toggle svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s ease;
   }
 
   .main-nav {
@@ -688,29 +788,291 @@ body.page-leaving main {
     position: absolute;
     top: 100%;
     left: 0;
+    right: 0;
     width: 100%;
     background-color: #0c1324;
-    border-bottom: 1px solid var(--border-color);
-    box-shadow: var(--shadow-lg);
-    padding: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 2px solid var(--brand-blue);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85);
+    padding: 1rem 1.25rem 1.5rem;
+    z-index: 1005;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    backdrop-filter: blur(12px);
   }
 
   .main-nav.is-open {
     display: block;
+    animation: mobileNavFade 0.22s ease-out forwards;
+  }
+
+  @keyframes mobileNavFade {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .nav-list {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.35rem;
+  }
+
+  .nav-list li {
+    width: 100%;
   }
 
   .nav-link {
+    display: flex;
+    align-items: center;
     width: 100%;
-    padding: 0.5rem 0;
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid transparent;
+    min-height: 44px;
+    transition: var(--transition);
+  }
+
+  .nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    padding-left: 1.25rem;
+  }
+
+  .nav-link.active {
+    color: #38bdf8;
+    background: rgba(14, 165, 233, 0.12);
+    border-left: 3px solid #38bdf8;
+    font-weight: 700;
+  }
+
+  .nav-link.active::after {
+    display: none; /* Mobilde alt çizgiyi kaldır, sol dikey çizgi kullanılır */
   }
 
   .header-actions {
-    display: none;
+    display: none !important;
+  }
+
+  .mobile-nav-cta {
+    display: block !important;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mobile-nav-cta .btn {
+    width: 100%;
+  }
+}
+
+/* Telefonlar ve Küçük Ekranlar (768px ve altı) */
+@media (max-width: 768px) {
+  .header-topbar {
+    padding: 0.4rem 0;
+    font-size: 0.78rem;
+    overflow-x: hidden;
+  }
+
+  .header-topbar .container {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    text-align: center;
+  }
+
+  .topbar-info {
+    justify-content: center;
+    gap: 0.35rem 0.85rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .topbar-info span {
+    font-size: 0.75rem;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .topbar-tag {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.4rem;
+  }
+
+  .page-header-banner {
+    padding: 2.25rem 0 1.75rem;
+  }
+
+  .page-header-banner h1 {
+    font-size: 1.65rem;
+    line-height: 1.25;
+  }
+
+  .page-header-banner p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .breadcrumb-nav {
+    font-size: 0.78rem;
+    margin-top: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .page-layout-with-aside {
+    padding: 1.75rem 0;
+    gap: 1.75rem;
+  }
+
+  .sidebar-aside {
+    gap: 1.25rem;
+  }
+
+  .aside-card {
+    padding: 1.25rem 1rem;
+  }
+
+  .aside-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .aside-list li {
+    display: block;
+    font-size: 0.825rem;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+
+  .aside-list li strong {
+    display: inline;
+    margin-right: 0.35rem;
+  }
+
+  .aside-stat-box {
+    padding: 0.75rem;
+  }
+
+  .aside-stat-box .num {
+    font-size: 1.5rem;
+  }
+
+  .aside-stat-box .lbl {
+    font-size: 0.72rem;
+  }
+
+  .aside-cta-box {
+    padding: 1.25rem 1rem;
+  }
+
+  .aside-cta-box h4 {
+    font-size: 1.05rem;
+  }
+
+  .aside-cta-box p {
+    font-size: 0.825rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-bottom: 2rem;
+  }
+
+  .footer-col h4 {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .footer-col p {
+    font-size: 0.85rem;
+  }
+
+  .footer-links a {
+    font-size: 0.85rem;
+  }
+
+  .footer-contact-item {
+    font-size: 0.825rem;
+  }
+
+  .footer-bottom .container {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.65rem;
+  }
+}
+
+/* Küçük Telefonlar (480px ve altı) */
+@media (max-width: 480px) {
+  .container {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .header-topbar {
+    padding: 0.35rem 0;
+  }
+
+  .header-topbar .container {
+    gap: 0.25rem;
+  }
+
+  .topbar-info {
+    gap: 0.25rem 0.5rem;
+  }
+
+  .topbar-info span {
+    font-size: 0.72rem;
+  }
+
+  .topbar-tag {
+    font-size: 0.68rem;
+    padding: 0.1rem 0.35rem;
+  }
+
+  .brand-logo {
+    font-size: 1.15rem;
+    gap: 0.4rem;
+  }
+
+  .brand-logo .logo-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-logo .logo-tag {
+    font-size: 0.6rem;
+    padding: 0.1rem 0.3rem;
+    margin-left: 0.2rem;
+  }
+
+  .btn {
+    padding: 0.55rem 1.15rem;
+    font-size: 0.875rem;
+  }
+
+  .btn-lg {
+    padding: 0.7rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
   }
 }

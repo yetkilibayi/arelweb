@@ -107,21 +107,21 @@
               <span class="tech-tag">🔄 SAP &amp; Logo Çift Yönlü Sync</span>
               <span class="tech-tag">📱 Mobil Onay &amp; Webhook</span>
             </div>
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <div class="tech-hero-actions">
               <a href="#simulator" class="btn btn-primary">Canlı Akış Simülatörünü Dene</a>
               <a href="iletisim.html" class="btn btn-outline">Kurumsal Teklif İste</a>
             </div>
           </div>
 
           <!-- Teknik Özet Kartı -->
-          <div class="aside-card">
+          <div class="aside-card tech-hero-summary-card">
             <h3 style="color: #38bdf8;"><span class="aside-icon">📊</span> Temel Kazanımlar</h3>
-            <ul class="aside-list" style="gap: 1.1rem;">
+            <ul class="aside-list tech-gain-list">
               <li>
                 <strong>%65 Zaman Tasarrufu:</strong> Fatura onay süreleri 3 günden ortalama 15 dakikaya iner.
               </li>
               <li>
-                <strong>%0 Hata Toleransı:  </strong>  3 yollu akıllı mutabakat ile mükerrer veya hatalı ödemeler engellenir.
+                <strong>%0 Hata Toleransı:</strong> 3 yollu akıllı mutabakat ile mükerrer veya hatalı ödemeler engellenir.
               </li>
               <li>
                 <strong>Hızlı Canlıya Geçiş:</strong> Hazır API konnektörleri sayesinde 48 saatte devreye alınır.
@@ -142,9 +142,9 @@
           
           <!-- Sol Sütun: Detaylı Modül Kartları & Simülatör -->
           <div class="main-content-column">
-            <div class="section-head" style="text-align: left; margin-bottom: 2rem;">
+            <div class="section-head modules-section-head">
               <span class="sub-tag">Mimari Bileşenler</span>
-              <h2 style="font-size: 2rem;">FRW Teknoloji Çözüm Modülleri</h2>
+              <h2 class="modules-title">FRW Teknoloji Çözüm Modülleri</h2>
               <p>Her işletmenin ölçeğine göre bağımsız veya tam entegre çalışabilen modüler yapı.</p>
             </div>
 
@@ -256,24 +256,26 @@
                   </div>
                 </div>
 
-                <div>
-                  <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.4rem; font-family: monospace;">
-                    // Veri Yükü (JSON Payload):
+                <!-- Açıklamalı Sistem Kontrolü & Süreç Özeti -->
+                <div class="sim-details-box">
+                  <div class="sim-details-header">
+                    <span class="sim-details-title">📋 Sistem Doğrulama &amp; Süreç Raporu</span>
+                    <span class="badge badge-success" id="sim-stage-badge">✓ Belge Ayrıştırma Başarılı</span>
                   </div>
-                  <pre class="sim-code-preview" id="sim-stage-code">{
-  "event": "INVOICE_RECEIVED",
-  "invoiceNumber": "FRW202600004819",
-  "supplierVKN": "3849102847",
-  "totalAmount": "148,250.00 TRY",
-  "currency": "TRY",
-  "format": "UBL 2.1 XML",
-  "status": "PARSED_SUCCESSFULLY"
-}</pre>
+                  <ul class="sim-details-list" id="sim-stage-details">
+                    <li><span>Belge Türü:</span> <strong>UBL 2.1 E-Fatura / E-İrsaliye</strong></li>
+                    <li><span>Fatura Referansı:</span> <strong>FRW202600004819</strong></li>
+                    <li><span>Tedarikçi Doğrulaması:</span> <strong>VKN: 3849102847 (Onaylı Mükellef)</strong></li>
+                    <li><span>Toplam Belge Tutarı:</span> <strong>148.250,00 TRY</strong></li>
+                    <li><span>OCR Ayrıştırma Hızı:</span> <strong>12 ms (Karakter tanıma hatasız)</strong></li>
+                    <li class="sim-details-note"><span>Sistem Notu:</span> GİB mühür ve zaman damgası doğrulandı, belge kuyrukta beklemesiz olarak 3 yollu akıllı mutabakat motoruna iletildi.</li>
+                  </ul>
                 </div>
               </div>
             </div>
 
             <!-- Teknik Karşılaştırma Tablosu -->
+            <div class="table-scroll-hint" aria-hidden="true">👈 Tabloyu yana kaydırarak inceleyebilirsiniz 👉</div>
             <div class="specs-table-container" id="guvenlik">
               <table class="specs-table">
                 <thead>
