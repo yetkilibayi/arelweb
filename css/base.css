@@ -115,6 +115,45 @@ textarea {
   padding-right: 1.5rem;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* Ortak Bölüm Başlıkları */
+.section-head {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+}
+
+.section-head .sub-tag {
+  color: var(--accent-cyan);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.section-head h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.section-head p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
 /* --------------------------------------------------------------------------
    SAYFALAR ARASI TATLI GEÇİŞ & İLERLEME ÇUBUĞU (Page Transitions)
    -------------------------------------------------------------------------- */
@@ -1014,6 +1053,18 @@ body.page-leaving main {
     flex-direction: column;
     text-align: center;
     gap: 0.65rem;
+  }
+
+  .section-head {
+    margin-bottom: 1.75rem;
+  }
+
+  .section-head h2 {
+    font-size: 1.65rem;
+  }
+
+  .section-head p {
+    font-size: 0.9rem;
   }
 }
 

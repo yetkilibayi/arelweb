@@ -30,19 +30,21 @@ function initContactFormValidation() {
     message: document.getElementById("contact-message")
   };
 
-  // Blur olayında anlık doğrulama
-  if (fields.fullName) {
-    fields.fullName.addEventListener("blur", () => validateName(fields.fullName));
-  }
-  if (fields.email) {
-    fields.email.addEventListener("blur", () => validateEmail(fields.email));
-  }
-  if (fields.phone) {
-    fields.phone.addEventListener("blur", () => validatePhone(fields.phone));
-  }
-  if (fields.company) {
-    fields.company.addEventListener("blur", () => validateCompany(fields.company));
-  }
+  // Blur olayında anlık doğrulama, hatalıysa input sırasında da güncelle
+  [
+    [fields.fullName, validateName],
+    [fields.email, validateEmail],
+    [fields.phone, validatePhone],
+    [fields.company, validateCompany]
+  ].forEach(([field, validator]) => {
+    if (!field) return;
+    field.addEventListener("blur", () => validator(field));
+    field.addEventListener("input", () => {
+      if (field.closest(".form-group")?.classList.contains("has-error")) {
+        validator(field);
+      }
+    });
+  });
 
   // Gönderim
   form.addEventListener("submit", (e) => {

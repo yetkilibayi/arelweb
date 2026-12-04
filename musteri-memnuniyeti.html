@@ -129,20 +129,30 @@
               </p>
             </div>
 
-            <!-- Filtreleme Butonları -->
-            <div class="testimonial-filter-nav">
-              <button type="button" class="filter-btn active" data-sector="all">Tümü (6)</button>
-              <button type="button" class="filter-btn" data-sector="uretim">Üretim &amp; Sanayi</button>
-              <button type="button" class="filter-btn" data-sector="perakende">Perakende &amp; E-Ticaret</button>
-              <button type="button" class="filter-btn" data-sector="lojistik">Lojistik</button>
-              <button type="button" class="filter-btn" data-sector="finans">Finans &amp; Holding</button>
+            <!-- Filtreleme ve Sıralama Çubuğu -->
+            <div class="testimonial-toolbar">
+              <div class="testimonial-filter-nav">
+                <button type="button" class="filter-btn active" data-sector="all">Tümü (6)</button>
+                <button type="button" class="filter-btn" data-sector="uretim">Üretim &amp; Sanayi</button>
+                <button type="button" class="filter-btn" data-sector="perakende">Perakende &amp; E-Ticaret</button>
+                <button type="button" class="filter-btn" data-sector="lojistik">Lojistik</button>
+                <button type="button" class="filter-btn" data-sector="finans">Finans &amp; Holding</button>
+              </div>
+              <div class="testimonial-sort-box">
+                <label for="review-sort-select">Sırala:</label>
+                <select id="review-sort-select" class="sort-select">
+                  <option value="default">Varsayılan</option>
+                  <option value="highest">En Yüksek Puan</option>
+                  <option value="lowest">En Düşük Puan</option>
+                </select>
+              </div>
             </div>
 
             <!-- Yorum Kartları Listesi -->
             <div class="testimonials-grid" id="testimonials-grid-container">
               
               <!-- Yorum 1 (Üretim) -->
-              <article class="review-card" data-sector="uretim">
+              <article class="review-card" data-sector="uretim" data-rating="5">
                 <div>
                   <div class="review-stars">★★★★★</div>
                   <p class="review-text">
@@ -159,7 +169,7 @@
               </article>
 
               <!-- Yorum 2 (E-Ticaret) -->
-              <article class="review-card" data-sector="perakende">
+              <article class="review-card" data-sector="perakende" data-rating="5">
                 <div>
                   <div class="review-stars">★★★★★</div>
                   <p class="review-text">
@@ -176,7 +186,7 @@
               </article>
 
               <!-- Yorum 3 (Lojistik) -->
-              <article class="review-card" data-sector="lojistik">
+              <article class="review-card" data-sector="lojistik" data-rating="5">
                 <div>
                   <div class="review-stars">★★★★★</div>
                   <p class="review-text">
@@ -193,7 +203,7 @@
               </article>
 
               <!-- Yorum 4 (Finans) -->
-              <article class="review-card" data-sector="finans">
+              <article class="review-card" data-sector="finans" data-rating="5">
                 <div>
                   <div class="review-stars">★★★★★</div>
                   <p class="review-text">
@@ -210,7 +220,7 @@
               </article>
 
               <!-- Yorum 5 (Üretim) -->
-              <article class="review-card" data-sector="uretim">
+              <article class="review-card" data-sector="uretim" data-rating="5">
                 <div>
                   <div class="review-stars">★★★★★</div>
                   <p class="review-text">
@@ -227,7 +237,7 @@
               </article>
 
               <!-- Yorum 6 (Perakende) -->
-              <article class="review-card" data-sector="perakende">
+              <article class="review-card" data-sector="perakende" data-rating="5">
                 <div>
                   <div class="review-stars">★★★★★</div>
                   <p class="review-text">
@@ -258,21 +268,23 @@
                 ✓ Değerlendirmeniz başarıyla sisteme kaydedildi ve yayınlandı!
               </div>
 
-              <form id="feedback-sim-form" class="feedback-form">
+              <form id="feedback-sim-form" class="feedback-form" novalidate>
                 <div class="feedback-form-grid">
-                  <div>
-                    <label style="font-size: 0.8rem; font-weight: 600; color: #e2e8f0;">Adınız Soyadınız:</label>
+                  <div class="fb-field-group">
+                    <label for="fb-name">Adınız Soyadınız *</label>
                     <input type="text" id="fb-name" placeholder="Örn: Mehmet Can" required>
+                    <span class="field-error">Lütfen en az 3 karakterden oluşan adınızı giriniz.</span>
                   </div>
-                  <div>
-                    <label style="font-size: 0.8rem; font-weight: 600; color: #e2e8f0;">Şirket Adı &amp; Ünvan:</label>
+                  <div class="fb-field-group">
+                    <label for="fb-company">Şirket Adı &amp; Ünvan *</label>
                     <input type="text" id="fb-company" placeholder="Örn: Demir Holding / Muhasebe Md." required>
+                    <span class="field-error">Lütfen şirket adı veya ünvanınızı giriniz.</span>
                   </div>
                 </div>
 
                 <div class="feedback-form-grid">
-                  <div>
-                    <label style="font-size: 0.8rem; font-weight: 600; color: #e2e8f0;">Faaliyet Sektörünüz:</label>
+                  <div class="fb-field-group">
+                    <label for="fb-sector">Faaliyet Sektörünüz</label>
                     <select id="fb-sector">
                       <option value="uretim">Üretim &amp; Sanayi</option>
                       <option value="perakende">Perakende &amp; E-Ticaret</option>
@@ -280,8 +292,8 @@
                       <option value="finans">Finans &amp; Holding</option>
                     </select>
                   </div>
-                  <div>
-                    <label style="font-size: 0.8rem; font-weight: 600; color: #e2e8f0;">Puanınız:</label>
+                  <div class="fb-field-group">
+                    <label for="fb-rating">Puanınız</label>
                     <select id="fb-rating">
                       <option value="5">★★★★★ (5 Yıldız - Mükemmel)</option>
                       <option value="4">★★★★☆ (4 Yıldız - Çok İyi)</option>
@@ -290,9 +302,10 @@
                   </div>
                 </div>
 
-                <div>
-                  <label style="font-size: 0.8rem; font-weight: 600; color: #e2e8f0;">Görüş &amp; Deneyiminiz:</label>
+                <div class="fb-field-group">
+                  <label for="fb-comment">Görüş &amp; Deneyiminiz *</label>
                   <textarea id="fb-comment" rows="3" placeholder="FRW Teknoloji ile iş süreçlerinizdeki değişimden bahsedin..." required></textarea>
+                  <span class="field-error">Lütfen en az 10 karakterden oluşan değerlendirmenizi giriniz.</span>
                 </div>
 
                 <button type="submit" class="btn btn-primary btn-sm" style="align-self: flex-start;">Değerlendirmeyi Yayınla</button>
@@ -484,10 +497,10 @@
           <h4>Sertifikasyon &amp; Standart</h4>
           <p>Tüm çözümlerimiz uluslararası bilgi güvenliği standartları çerçevesinde geliştirilmektedir.</p>
           <ul class="footer-links">
-            <li><a href="#">🛡️ ISO 27001 Bilgi Güvenliği</a></li>
-            <li><a href="#">📜 ISO 9001 Kalite Yönetimi</a></li>
-            <li><a href="#">⚖️ KVKK &amp; GDPR Uyumluluğu</a></li>
-            <li><a href="#">🏛️ GİB Özel Entegratör Belgesi</a></li>
+            <li><a href="hakkimizda.html#akreditasyonlar">🛡️ ISO 27001 Bilgi Güvenliği</a></li>
+            <li><a href="hakkimizda.html#akreditasyonlar">📜 ISO 9001 Kalite Yönetimi</a></li>
+            <li><a href="hakkimizda.html#akreditasyonlar">⚖️ KVKK &amp; GDPR Uyumluluğu</a></li>
+            <li><a href="hakkimizda.html#akreditasyonlar">🏛️ GİB Özel Entegratör Belgesi</a></li>
           </ul>
         </div>
       </div>

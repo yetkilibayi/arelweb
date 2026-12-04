@@ -2,8 +2,8 @@
 
 > **T.C. İstanbul Arel Üniversitesi — Meslek Yüksekokulu**  
 > **Bilgisayar Programcılığı Programı**  
-> **Öğrenci Numarası:** 251030057
-> **Öğrenci İsmi Soyismi:** Muhammed Mustafa ŞENSOY
+> **Öğrenci Numarası:** 251030057  
+> **Öğrenci İsmi Soyismi:** Muhammed Mustafa ŞENSOY  
 > **Ders:** MBLP213 — Web Programlama (Dönem Sonu Final Projesi)  
 > **Öğretim Elemanı:** Öğr. Gör. Betül IŞIK  
 > **Akademik Yıl / Dönem:** 2026–2027 Güz  
@@ -19,61 +19,59 @@
 
 ## 📌 Proje Hakkında ve Problem Tanımı
 
-**FRW Teknoloji**, kurumsal işletmelerin departmanlar arasındaki onay zincirlerini dijitalleştiren, GİB e-fatura/e-irsaliye akışlarını ERP sistemlerine (SAP, Logo, Netsis vb.) anlık aktaran ve finansal mutabakatları insan müdahalesine gerek kalmadan tamamlayan yeni nesil bir B2B süreç ve finans motoru web platformudur.
+**FRW Teknoloji**, kurumsal işletmelerin departmanlar arasındaki onay zincirlerini dijitalleştiren, GİB e-fatura/e-irsaliye akışlarını ERP sistemlerine (SAP, Logo, Netsis, Mikro vb.) anlık aktaran ve finansal mutabakatları otomatikleştiren B2B süreç ve finans platformunu tanıtan çok sayfalı, mobil uyumlu bir web projesidir.
 
-### 🎯 Çözülen Temel İhtiyaçlar:
-1. **Zaman Kaybının Önlenmesi:** Manuel fatura onay süreçleri ortalama 3–7 iş günü sürerken, algoritmik iş akış motoruyla süre **15 dakikaya** indirilmektedir (%65 zaman tasarrufu).
-2. **Hata Oranının Sıfırlanması:** Fatura, irsaliye ve sipariş fişleri arasında otomatik **3 yollu eşleşme (3-Way Matching)** yapılarak mükerrer ve hatalı ödemeler %100 engellenmektedir.
-3. **Uçtan Uca Entegrasyon:** Onaylanan tüm belgeler tek tıkla veya API üzerinden ERP sistemlerine (yevmiye defterine) aktarılmakta, açık bankacılık protokolleriyle otomatik ödeme emrine dönüştürülmektedir.
+### 🎯 Çözülen Temel İhtiyaçlar
+1. **Zaman Kaybının Önlenmesi:** Manuel fatura onay süreçleri ortalama 3–7 iş günü sürerken, algoritmik iş akışı yaklaşımıyla onay süresinin **15 dakikaya** indirilmesi hedeflenir (%65 operasyonel hız artışı).
+2. **Hata Oranının Azaltılması:** Fatura, irsaliye ve satın alma siparişleri arasında **3 yollu eşleşme (3-Way Matching)** mantığıyla mükerrer ve hatalı ödemelerin önüne geçilmesi anlatılır.
+3. **Uçtan Uca Entegrasyon:** Onaylanan belgelerin ERP yevmiye kayıtlarına aktarılması ve açık bankacılık üzerinden ödeme süreçlerinin modellenmesi sunulur.
 
 ---
 
 ## 📑 Sayfa Yapısı ve Site Haritası (6 Sayfa)
 
-Proje, rubrikte talep edilen asgari 3 sayfa kuralını aşarak **6 tam teşekküllü, semantik sayfadan** oluşmaktadır:
+Proje, rubrikte talep edilen asgari 3 sayfa şartını aşarak **6 semantik HTML5 sayfasından** oluşmaktadır:
 
 1. **[Ana Sayfa (index.html)](https://yetkilibayi.github.io/arelweb/index.html):**  
-   Platform vizyonu, canlı sayaçlar, özet özellik kartları, 4 adımlı süreç şeması, referanslar ve kurumsal çağrı (CTA) alanları.
+   Platform vizyonu, süreç monitörü görsel kartı, özet özellik kartları, 4 adımlı çalışma şeması, sistem durum yan paneli (`<aside>`) ve başarı metrikleri.
 2. **[Hakkımızda (hakkimizda.html)](https://yetkilibayi.github.io/arelweb/hakkimizda.html):**  
-   Kurumsal tarihçe, misyon/vizyon, şirket değerleri, organizasyonel liderlik kadrosu ve teknik sertifikasyonlar (ISO 27001, GİB).
-3. **[Çözümler & Modüller (cozumler.html)](https://yetkilibayi.github.io/arelweb/cozumler.html):**  
-   Süreç orkestrasyonu, e-dönüşüm köprüsü, açık bankacılık modülü ve sektörel (üretim, perakende, lojistik, sağlık) kullanım senaryoları.
-4. **[FRW Teknoloji & Simülatör (teknoloji.html)](https://yetkilibayi.github.io/arelweb/teknoloji.html):**  
-   Mimari altyapı detayları, **İnteraktif 4 Adımlı Süreç Simülatörü (JSON Payload Önizleme)** ve geleneksel süreçle karşılaştırmalı teknik spesifikasyon tablosu.
+   Kurumsal hikâye, misyon/vizyon, temel değerler, yönetim & mühendislik liderleri, kilometre taşları zaman çizelgesi ve akreditasyonlar (`#akreditasyonlar`).
+3. **[FRW Teknoloji & Simülatör (teknoloji.html)](https://yetkilibayi.github.io/arelweb/teknoloji.html):**  
+   BPMN 2.0, E-Fatura ve ERP modül kartları, **İnteraktif 4 Adımlı Akış Simülatörü** ve geleneksel süreçle karşılaştırmalı teknik tablo.
+4. **[Çözümler & Sektörel Paketler (cozumler.html)](https://yetkilibayi.github.io/arelweb/cozumler.html):**  
+   Üretim & Sanayi, Perakende & E-Ticaret, Lojistik & Tedarik Zinciri ve Grup Şirketleri/Finans paketleri ile Bulut/Hibrit/On-Premise dağıtım modelleri.
 5. **[Müşteri Memnuniyeti & Yorumlar (musteri-memnuniyeti.html)](https://yetkilibayi.github.io/arelweb/musteri-memnuniyeti.html):**  
-   Canlı müşteri deneyimleri, **Sektör Bazlı Dinamik Filtreleme**, **Puana Göre Sıralama**, **Yeni Yorum Ekleme Formu**, gerçek zamanlı puan ortalaması hesabı ve KVKK uyumlu isim maskeleme (`K*** Ö***`).
+   Memnuniyet ve NPS metrikleri, **Sektöre Göre Dinamik Filtreleme**, **Puana Göre Sıralama**, doğrulamalı **Yeni Yorum Ekleme Formu**, `localStorage` kalıcı yorum saklama ve KVKK uyumlu isim maskeleme (`K*** Ö***`).
 6. **[İletişim & Demo Talebi (iletisim.html)](https://yetkilibayi.github.io/arelweb/iletisim.html):**  
-   Regex doğrulamalı interaktif canlı demo talep formu, **Dinamik ROI Tasarruf Hesaplayıcı (Slider)**, interaktif SSS akordeonu ve ofis lokasyon bilgileri.
+   Regex ve alan bazlı doğrulamaya sahip canlı demo talep formu, **Dinamik Tasarruf (ROI) Hesaplayıcı**, interaktif SSS akordeonu ve merkez ofis bilgileri.
 
 ---
 
-## 🛠️ Kullanılan Teknolojiler ve Standartlar
+## 🛠️ Kullanılan Teknolojiler ve Araçlar
 
-| Katman | Teknoloji / Kütüphane | Kullanım Amacı |
+| Katman | Teknoloji / Araç | Kullanım Amacı |
 | :--- | :--- | :--- |
-| **İskelet (Markup)** | **HTML5 (Pure Semantic)** | `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`, `<figure>`, `<blockquote>`, `<time>` etiketleriyle %100 standart uyumu. |
-| **Stil & Tasarım** | **CSS3 (Custom Design System)** | `:root` CSS değişkenleri, **CSS Grid** ve **Flexbox** mimarisi. Sıfır harici CSS framework (Saf, performans odaklı el yazımı kod). |
-| **Responsive (Mobil)** | **Media Queries** | Masaüstü, laptop, tablet ve akıllı telefonlar (`991px`, `768px`, `480px`, `360px`) için özel dokunmatik optimizasyonlar. |
-| **Dinamizm & Mantık** | **JavaScript (Vanilla ES6+)** | Olay dinleyicileri (`click`, `input`, `change`, `submit`, `scroll`), modüler fonksiyonlar, dizi metotları (`filter`, `sort`, `forEach`), regex doğrulamaları. |
-| **Kalıcı Bellek** | **Web Storage (localStorage)** | Kullanıcı çerez onayı ve oturum tercihlerinin sayfalar yenilense dahi tarayıcıda saklanması. |
-| **Sürüm Kontrolü** | **Git & GitHub** | GitHub Pages barındırma ve commit geçmişi. |
+| **İskelet (Markup)** | **HTML5 (Semantik)** | `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>` etiketleri ve erişilebilir form/ARIA nitelikleri. |
+| **Stil & Tasarım** | **CSS3 (Özel Tasarım Sistemi)** | `:root` değişkenleri (`css/base.css`), **CSS Grid**, **Flexbox** ve sayfa bazlı harici CSS dosyaları (harici CSS framework kullanılmamıştır). |
+| **Responsive (Mobil)** | **Media Queries** | Masaüstü, tablet ve mobil cihazlar (`992px`, `991px`, `768px`, `640px`, `480px`, `360px`) için uyarlanmış düzen ve dokunma hedefleri. |
+| **Dinamizm & Mantık** | **JavaScript (Vanilla ES6+)** | Olay dinleyicileri (`click`, `input`, `change`, `blur`, `submit`), dizi metotları (`split`, `filter`, `map`, `sort`, `forEach`), Regex doğrulamaları ve `FRW_DEVTOOLS` konsol yardımcısı. |
+| **Kalıcı Bellek** | **Web Storage (`localStorage`)** | Müşteri Memnuniyeti sayfasında eklenen yeni değerlendirmelerin sayfa yenilense dahi tarayıcıda saklanması (`musteri.js`). |
+| **Geliştirme & Yayın** | **VS Code, Live Server, Git & GitHub Pages** | Yerel geliştirme, tarayıcı DevTools testleri, sürüm kontrolü ve canlı yayın. |
 
 ---
 
 ## ⚡ Öne Çıkan İnteraktif Özellikler
 
 - 🎮 **İnteraktif Akış Simülatörü (`teknoloji.js`):**  
-  Faturanın sisteme girişinden banka ödemesine kadar olan 4 adımı (`Fatura Girişi`, `Akıllı Mutabakat`, `Onay Zinciri`, `ERP & Ödeme`) kullanıcı etkileşimiyle anlık simüle eder, ilgili JSON yükünü ekrana dinamik basar.
+  Faturanın sisteme girişinden ERP & banka aktarımına kadar olan 4 adımı (`1. Fatura Girişi`, `2. Akıllı Mutabakat`, `3. Onay Zinciri`, `4. ERP & Ödeme`) kullanıcı tıklamasına göre anlık günceller.
 - 🧮 **Dinamik Tasarruf Hesaplayıcı / ROI (`iletisim.js`):**  
-  Aylık fatura adedi slider ile değiştirildiğinde, personelin manuel operasyonuna kıyasla kazanılan **çalışma saati** ve **TL cinsinden tasarruf miktarını** canlı matematiksel formülle hesaplar.
-- ⭐ **Müşteri Yorum Sistemi & KVKK Maskeleme (`musteri.js`):**  
-  Yorumları finans, lojistik, üretim sektörlerine göre filtreler; puana göre sıralar; yeni form gönderildiğinde yıldız dağılımını canlı günceller. Müşteri adları gizlilik gereği otomatik olarak `A*** Y***` şeklinde maskelenir.
-- 📋 **Kapsamlı Form Doğrulama (`iletisim.js`):**  
-  Ad-soyad (min. 3 karakter), kurumsal e-posta (regex), telefon (min. 10 hane) ve şirket adı alanlarını gerçek zamanlı denetler; hatalı alanları kırmızı çerçeve ve açıklama mesajıyla belirtir.
-- ❓ **Dinamik SSS Akordeonu:**  
-  Kullanıcı sorulara tıkladığında cevap kartları yumuşak bir animasyonla açılıp kapanır.
-- 🍪 **Çerez Tercihi & Canlı Ziyaretçi Sayacı (`main.js`):**  
-  `localStorage` entegrasyonuyla çerez bildirimini bir kez onaylatan mekanizma ve gerçek zamanlı aktif kullanıcı simülasyonu.
+  Aylık fatura adedi slider ile değiştirildiğinde kazanılan aylık çalışma saatini ve tahmini TL bazlı maliyet tasarrufunu anlık hesaplar.
+- ⭐ **Müşteri Yorum Sistemi, Sıralama & `localStorage` (`musteri.js`):**  
+  Yorumları sektörlere göre filtreler, puana göre sıralar, doğrulamalı formdan gelen yeni yorumları `localStorage` ile kalıcı olarak kaydeder ve isimleri otomatik olarak `A*** Y***` biçiminde maskeler.
+- 📋 **Anlık Form Doğrulama (`iletisim.js` & `musteri.js`):**  
+  Ad-soyad, kurumsal e-posta (Regex), telefon ve şirket/yorum alanlarını `blur`, `input` ve `submit` olaylarında denetleyerek hatalı alanları görsel olarak uyarır.
+- ❓ **Dinamik SSS Akordeonu (`iletisim.js`) & Sayfa Geçiş Çubuğu (`main.js`):**  
+  Sıkça sorulan soruları açıp kapatan akordeon ve sayfalar arası geçişlerde üst ilerleme çubuğu animasyonu sunar.
 
 ---
 
@@ -82,34 +80,27 @@ Proje, rubrikte talep edilen asgari 3 sayfa kuralını aşarak **6 tam teşekkü
 > *“Ne yapmak istedim, hangi zorlukla karşılaştım, nasıl çözdüm?”*
 
 ### 1. Zorluk: Mobilde CSS Grid ve Tablo Taşması (Horizontal Overflow)
-- **Sorun:** Karşılaştırma tablosundaki hücrelerde (`white-space: nowrap`) geniş içerikler yer aldığından, CSS Grid'in varsayılan `min-width: auto` davranışı nedeniyle grid sütunu mobilde 650px genişliğe fırlıyor ve telefonlarda yatay taşmaya yol açıyordu.
-- **Çözüm:** `.main-content-column` ve `.page-layout-with-aside` elemanlarına `min-width: 0; width: 100%;` kuralları tanımlandı. Tablo kapsayıcısına bağımsız `-webkit-overflow-scrolling: touch;` eklendi ve kullanıcıya dokunmatik kaydırma ipucu (`👈 Tabloyu yana kaydırarak inceleyebilirsiniz 👉`) sağlandı.
+- **Sorun:** `teknoloji.html` sayfasındaki karşılaştırma tablosunda geniş hücreler (`white-space: nowrap`) yer aldığından, CSS Grid'in varsayılan `min-width: auto` davranışı nedeniyle grid sütunu dar ekranlarda genişleyip yatay taşmaya yol açıyordu.
+- **Çözüm:** `.main-content-column` ve `.page-layout-with-aside` elemanlarına `min-width: 0; width: 100%;` kuralları tanımlandı. Tablo kapsayıcısına `overflow-x: auto; -webkit-overflow-scrolling: touch;` eklendi ve mobilde dokunmatik kaydırma ipucu gösterildi.
 
-### 2. Zorluk: Metin Kutularının (Textarea) Kontrolsüz Büyümesi
-- **Sorun:** İletişim sayfasındaki "Notunuz" alanı, masaüstünde ve mobilde fare/dokunmatik tutamaç çekildiğinde orantısız şekilde büyüyüp sayfa düzenini bozuyordu.
-- **Çözüm:** `resize: none !important;` atanarak serbest boyutlandırma kilitlendi; masaüstünde `110px`, mobilde `90px` sabit yükseklik ve `overflow-y: auto` tanımlanarak uzun metinlerin kendi içinde kayması sağlandı.
+### 2. Zorluk: Sonradan Eklenen Yorumların Filtre Dışında Kalması
+- **Sorun:** `musteri.js` ilk sürümünde `.review-card` listesi sayfa yüklendiğinde yalnızca bir kez seçildiği için formdan sonradan eklenen yeni yorumlar filtre butonlarına tıklandığında filtrelenmiyordu.
+- **Çözüm:** Filtreleme ve puana göre sıralama işlemi `applyFilterAndSort()` fonksiyonunda birleştirildi; kartlar her işlemde DOM'dan güncel olarak okunarak hem filtreleme hem sıralama dinamik hâle getirildi ve yeni yorumlar `localStorage` ile kalıcı kılındı.
 
-### 3. Zorluk: Yan Panel Liste Elemanlarının Mobilde Sıkışması
-- **Sorun:** `base.css` içindeki `.aside-list li { display: flex; }` kuralı nedeniyle etiket (`<strong>`) ile açıklama metni yan yana iki dar sütuna sıkışıyor ve kelimeler tek tek alt satıra kırılıyordu.
-- **Çözüm:** Medya sorgularında liste elemanları `display: block;` ve kalın etiketler `display: inline;` yapılarak açıklamaların başlıkla birlikte akıcı bir paragraf olarak okunması sağlandı.
+### 3. Zorluk: Metin Kutularının (Textarea) Kontrolsüz Büyümesi
+- **Sorun:** İletişim sayfasındaki not alanı fare veya dokunmatik ile boyutlandırıldığında kart düzenini bozabiliyordu.
+- **Çözüm:** `resize: none !important;`, sabit yükseklik ve `overflow-y: auto;` tanımlanarak taşma engellendi.
 
 ---
 
 ## 💻 Yerel Geliştirme ve Çalıştırma
 
-Projeyi bilgisayarınızda çalıştırmak için:
-
-1. Depoyu klonlayın veya indirin:
-   ```bash
-   git clone https://github.com/yetkilibayi/arelweb.git
-   ```
-2. Klasörü **VS Code** ile açın:
-   ```bash
-   cd arelweb
-   code .
-   ```
-3. VS Code üzerinde `index.html` dosyasına sağ tıklayıp **"Open with Live Server"** seçeneğini kullanın.
-4. Tarayıcınızda `http://127.0.0.1:5500/index.html` adresinden tüm sayfaları ve etkileşimleri test edebilirsiniz.
+```bash
+git clone https://github.com/yetkilibayi/arelweb.git
+cd arelweb
+code .
+```
+VS Code üzerinde `index.html` dosyasına sağ tıklayıp **"Open with Live Server"** seçeneği ile tüm sayfaları test edebilirsiniz.
 
 ---
 
@@ -118,41 +109,42 @@ Projeyi bilgisayarınızda çalıştırmak için:
 ```text
 arelweb/
 ├── index.html                  # Ana Sayfa (Platform Özeti & Vizyon)
-├── hakkimizda.html             # Hakkımızda (Tarihçe, Liderlik, Değerler)
-├── cozumler.html               # Çözümler & Sektörel Modüller
-├── teknoloji.html              # FRW Motoru, Simülatör & Teknik Tablo
-├── musteri-memnuniyeti.html    # Yorumlar, Filtreleme & Yıldız Grafiği
-├── iletisim.html               # Canlı Demo Talebi, Form & ROI Hesaplayıcı
-├── README.md                   # Proje Tanıtımı, Rehber & Dokümantasyon
-├── LICENSE                     # Açık Kaynak Lisans Dosyası
+├── hakkimizda.html             # Hakkımızda (Tarihçe, Liderler, Değerler, Akreditasyonlar)
+├── cozumler.html               # Çözümler & Sektörel Paketler
+├── teknoloji.html              # FRW Motoru, Simülatör & Karşılaştırma Tablosu
+├── musteri-memnuniyeti.html    # Yorumlar, Filtreleme, Sıralama & Değerlendirme Formu
+├── iletisim.html               # Canlı Demo Talebi Formu, ROI Hesaplayıcı & SSS
+├── README.md                   # Proje Dokümantasyonu
+├── LICENSE                     # Lisans Dosyası
 │
 ├── css/
-│   ├── base.css                # Ortak Tasarım Sistemi, Tipografi, Header/Footer
+│   ├── base.css                # Ortak Tasarım Sistemi, Tipografi, Bölüm Başlıkları, Header/Footer
 │   ├── index.css               # Ana Sayfaya Özel Kart ve Grid Stilleri
 │   ├── hakkimizda.css          # Zaman Çizelgesi ve Ekip Kartı Stilleri
-│   ├── cozumler.css            # Modül Gridleri ve Mimari Şema Stilleri
-│   ├── teknoloji.css           # Simülatör, Kod Bloğu ve Tablo Stilleri
-│   ├── musteri-memnuniyeti.css # Yorum Listesi, Yıldız Grafiği ve Form Stilleri
+│   ├── cozumler.css            # Sektörel Paketler ve Dağıtım Modelleri Stilleri
+│   ├── teknoloji.css           # Simülatör ve Karşılaştırma Tablosu Stilleri
+│   ├── musteri-memnuniyeti.css # Yorum Listesi, Araç Çubuğu ve Form Stilleri
 │   └── iletisim.css            # Demo Formu, ROI Slider ve SSS Stilleri
 │
 ├── js/
-│   ├── main.js                 # Mobil Menü, Çerez İzni, Ziyaretçi Sayacı
+│   ├── main.js                 # Sayfa Geçiş Çubuğu, Mobil Menü, Aktif Link & DevTools Yardımcısı
 │   ├── teknoloji.js            # 4 Adımlı İnteraktif Akış Simülatörü Mantığı
-│   ├── musteri.js              # Yorum Filtreleme, Sıralama, Yeni Yorum ve Maskeleme
-│   └── iletisim.js             # Form Doğrulama (Regex), ROI Hesaplayıcı, SSS Akordeon
+│   ├── musteri.js              # Yorum Filtreleme, Sıralama, localStorage, Doğrulama & Maskeleme
+│   └── iletisim.js             # Form Doğrulama (Regex), ROI Hesaplayıcı & SSS Akordeonu
 │
 └── assets/
     └── icons/
-        └── frw.logo.jpg        # Kurumsal FRW Teknoloji Vektörel/Görsel Logosu
+        └── frw.logo.jpg        # Kurumsal FRW Teknoloji Logosu
 ```
 
 ---
 
-## 🎓 Akademik Beyan ve Değerlendirme Kriterleri
+## 🎓 Kaynakça, Akademik Beyan ve Değerlendirme Kriterleri
 
-- **Özgünlük Beyanı:** Bu proje, İstanbul Arel Üniversitesi Web Programlama dersi final projesi gereksinimlerine tam uyumlu olarak özgün şekilde tasarlanmış ve kodlanmıştır.
-- **Konsol Hata Denetimi:** Sayfaların hiçbirinde konsol (Console) hatası veya kırık kaynak bağlantısı bulunmamaktadır.
-- **W3C Standartları:** HTML5 semantik etiketleme ve modern CSS3 değişken standartları gözetilmiştir.
+- **Özgünlük Beyanı:** Bu proje, İstanbul Arel Üniversitesi Web Programlama dersi final projesi gereksinimlerine uygun olarak harici CSS/JS şablonu veya framework (Bootstrap vb.) kullanılmadan özgün şekilde tasarlanmış ve kodlanmıştır.
+- **Görsel ve İkon Kaynakları:** Marka logosu yerel `assets/icons/frw.logo.jpg` dosyasıdır; arayüz ikonları satır içi (inline) SVG ve standart sistem emojileri ile oluşturulmuştur.
+- **Yapay Zekâ ve Araç Desteği:** Geliştirme sırasında kod inceleme, hata ayıklama ve dokümantasyon/rapor düzenleme aşamalarında yapay zekâ asistanından destek alınmıştır.
+- **Konsol Hata Denetimi:** Tüm sayfalarda tarayıcı konsolu (F12 Console) hatasız çalışmaktadır.
 
 ---
 *© 2026 FRW Teknoloji Bilişim A.Ş. — İstanbul Arel Üniversitesi Bilgisayar Programcılığı Final Projesi*

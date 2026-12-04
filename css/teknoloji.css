@@ -285,7 +285,8 @@
   text-align: center;
 }
 
-.sim-step-btn:hover {
+.sim-step-btn:hover,
+.sim-step-btn:focus-visible {
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
 }
@@ -484,7 +485,7 @@
 /* --------------------------------------------------------------------------
    TELEFON & MOBİL UYUMLULUK DÜZENLEMELERİ (teknoloji)
    -------------------------------------------------------------------------- */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   .tech-hero {
     padding: 2.25rem 0 1.75rem;
   }
